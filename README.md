@@ -23,9 +23,10 @@ move (a drag cancels the glide); in vs-CPU mode it stays on your side.
 
 ## Piece styles
 
-The menu offers a **Piece style** picker (Staunton / Modern). Both sets are
-preloaded at boot, so the backdrop behind the menu swaps live as you pick.
-The chosen set is used for the whole game, including promotion pieces.
+The menu offers a **Piece style** picker (Staunton / Modern) and a **Piece
+colors** picker. Both sets are preloaded at boot, so the backdrop behind the
+menu swaps live as you pick. The chosen style and palette are used for the
+whole game, including promotion pieces.
 
 - **Staunton** — classic marble pieces (rounded, lathe-turned profiles).
 - **Modern** — faceted geometric pieces with glossy lacquer (ivory white vs
@@ -33,6 +34,14 @@ The chosen set is used for the whole game, including promotion pieces.
   silhouette, pyramidal bishop mitre with a rectangular slit, crenellated
   rook with straight-edged notches, octagonal queen crown, stepped king
   crown.
+
+Piece colors (orthogonal to the style — any palette works with either geometry):
+
+- **Classic** — ivory & onyx (the original marble / lacquer looks per style)
+- **Gold & Obsidian** — brushed gold vs polished volcanic glass
+- **Emerald & Pearl** — luminous pearl vs deep lacquered green
+- **Sapphire & Amber** — warm amber honey vs deep lapis blue
+- **Crimson & Ivory** — soft ivory vs deep wine-red lacquer
 
 Piece heights: pawn ~48, rook ~47, knight ~53, bishop ~66, queen ~71, king ~84 mm
 (Staunton: 49.5, 47.2, 53.2, 68.7, 77.5, 91.0 mm).
@@ -77,7 +86,8 @@ engine ever fail to start, the CPU falls back to random legal moves.
 - `pieces/modern/*.sculta` — Modern Sculta sources (one per piece type)
 - `pieces/modern/*.glb` — Modern exported meshes, loaded the same way
 - `src/scene.js` — renderer, camera, lights, checkerboard
-- `src/pieces.js` — style-aware glb template loading (`loadTemplates(style)`), per-side material override, scaling
+- `src/pieces.js` — style-aware glb template loading (`loadTemplates(style)`),
+  color palettes, per-side material override, scaling
 - `src/game.js` — chess.js state, raycast picking, move hints, animation
 - `src/ai/` — CPU opponent: request client + Stockfish UCI bridge worker
 - `public/stockfish-19-lite-single.*` — vendored Stockfish engine (GPL-3.0)

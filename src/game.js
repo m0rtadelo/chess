@@ -25,7 +25,7 @@ export class Game {
    * @param {{scene: THREE.Scene, camera: THREE.Camera, renderer: THREE.WebGLRenderer, plane: THREE.Mesh, flyTo: (c: string, d?: number) => void}} ctx
    * @param {Record<string, THREE.Object3D>} templates
    * @param {HTMLElement} hud
-   * @param {{mode?: 'pvp'|'cpu', humanColor?: 'w'|'b', level?: 'easy'|'medium'|'hard', style?: string}} opts
+   * @param {{mode?: 'pvp'|'cpu', humanColor?: 'w'|'b', level?: 'easy'|'medium'|'hard', style?: string, palette?: string}} opts
    */
   constructor(ctx, templates, hud, opts = {}) {
     this._promoButtonHandlers = [];
@@ -40,6 +40,7 @@ export class Game {
     this.humanColor = opts.humanColor || 'w';
     this.level = opts.level || 'medium';
     this.style = opts.style || 'staunton';
+    this.palette = opts.palette || 'classic';
     this.cpuColor = this.mode === 'cpu' ? (this.humanColor === 'w' ? 'b' : 'w') : null;
     this.cpuThinking = false;
     this.chess = new Chess();
@@ -184,7 +185,7 @@ export class Game {
    * Spawn a piece mesh at a square and track it.
    */
   addPiece(type, color, square) {
-    const mesh = spawnPiece(this.templates, type, color, this.style);
+    const mesh = spawnPiece(this.templates, type, color, this.style, this.palette);
     mesh.position.copy(pos(square));
     mesh.userData.square = square;
     mesh.userData.color = color;

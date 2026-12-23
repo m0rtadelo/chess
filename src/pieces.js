@@ -37,7 +37,7 @@ const URLS = {
   },
 };
 
-/** All selectable piece styles. */
+/** All selectable piece styles (geometry). */
 export const STYLE_IDS = Object.keys(URLS);
 
 /** Uniform scale so glb metres map to board units (57 mm square = 1 unit). */
@@ -50,7 +50,10 @@ const marbleB = makeMarbleTexture(true);
 marbleW.repeat.set(2, 1);
 marbleB.repeat.set(2, 1);
 
-const MATS = {
+// --- Palettes: color schemes orthogonal to the geometry style. ---
+
+// The classic scheme keeps the original per-style looks (marble / lacquer).
+const CLASSIC_MATS = {
   staunton: {
     w: new THREE.MeshPhysicalMaterial({
       map: marbleW,
@@ -95,6 +98,100 @@ const MATS = {
     }),
   },
 };
+
+// Non-classic schemes share one pair of materials across both styles:
+// the geometry differs, the color story stays the same.
+const OTHER_MATS = {
+  // Gold & Obsidian: brushed gold vs polished volcanic glass.
+  gold: {
+    w: new THREE.MeshPhysicalMaterial({
+      color: 0xd9a94f,
+      metalness: 0.85,
+      roughness: 0.32,
+      clearcoat: 0.3,
+      clearcoatRoughness: 0.4,
+      envMapIntensity: 1.0,
+    }),
+    b: new THREE.MeshPhysicalMaterial({
+      color: 0x151009,
+      metalness: 0.1,
+      roughness: 0.16,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.08,
+      envMapIntensity: 0.9,
+    }),
+  },
+  // Emerald & Pearl: luminous pearl vs deep lacquered green.
+  emerald: {
+    w: new THREE.MeshPhysicalMaterial({
+      color: 0xf3eee1,
+      roughness: 0.18,
+      metalness: 0.0,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.1,
+      sheen: 0.6,
+      sheenColor: 0xfff6e0,
+      envMapIntensity: 0.95,
+    }),
+    b: new THREE.MeshPhysicalMaterial({
+      color: 0x0e5c3e,
+      roughness: 0.22,
+      metalness: 0.05,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.14,
+      envMapIntensity: 0.8,
+    }),
+  },
+  // Sapphire & Amber: warm amber honey vs deep lapis blue.
+  sapphire: {
+    w: new THREE.MeshPhysicalMaterial({
+      color: 0xe0a444,
+      roughness: 0.28,
+      metalness: 0.05,
+      clearcoat: 0.7,
+      clearcoatRoughness: 0.18,
+      envMapIntensity: 0.85,
+    }),
+    b: new THREE.MeshPhysicalMaterial({
+      color: 0x24418c,
+      roughness: 0.24,
+      metalness: 0.08,
+      clearcoat: 0.8,
+      clearcoatRoughness: 0.16,
+      envMapIntensity: 0.85,
+    }),
+  },
+  // Crimson & Ivory: soft ivory vs deep wine-red lacquer.
+  crimson: {
+    w: new THREE.MeshPhysicalMaterial({
+      color: 0xefe6d0,
+      roughness: 0.3,
+      metalness: 0.0,
+      clearcoat: 0.55,
+      clearcoatRoughness: 0.25,
+      sheen: 0.3,
+      sheenColor: 0xfff3dd,
+      envMapIntensity: 0.75,
+    }),
+    b: new THREE.MeshPhysicalMaterial({
+      color: 0x8e1f2f,
+      roughness: 0.24,
+      metalness: 0.05,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.15,
+      envMapIntensity: 0.8,
+    }),
+  },
+};
+
+/** All selectable color schemes. */
+export const PALETTE_IDS = ['classic', ...Object.keys(OTHER_MATS)];
+
+/** Resolve the material pair for a style + palette + side. */
+function materialsFor(style, palette) {
+  if (palette === 'classic' || !palette) return CLASSIC_MATS[style] ?? CLASSIC_MATS.staunton;
+  return OTHER_MATS[palette];
+}
 
 /** Sculta glbs ship without UVs: build cylindrical UVs (u around Y, v up Y). */
 function ensureUVs(root) {
@@ -143,15 +240,16 @@ export function loadTemplates(style = 'staunton') {
  * @param {Record<string, THREE.Object3D>} templates
  * @param {string} type piece type
  * @param {'w'|'b'} color side
- * @param {string} [style='staunton'] piece style ('staunton' | 'modern')
+ * @param {string} [style='staunton'] geometry style ('staunton' | 'modern')
+ * @param {string} [palette='classic'] color scheme id
  * @returns {THREE.Group}
  */
-export function spawnPiece(templates, type, color, style = 'staunton') {
-  const styleMats = MATS[style] ?? MATS.staunton;
+export function spawnPiece(templates, type, color, style = 'staunton', palette = 'classic') {
+  const mats = materialsFor(style, palette);
   const obj = templates[type].clone(true);
   obj.traverse((o) => {
     if (o.isMesh) {
-      o.material = styleMats[color];
+      o.material = mats[color];
       o.castShadow = true;
       o.receiveShadow = true;
     }

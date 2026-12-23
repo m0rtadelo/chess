@@ -12,7 +12,7 @@ await Promise.all(
 );
 
 let game = null;
-const choice = { mode: 'pvp', side: 'w', level: 'medium', style: 'staunton' };
+const choice = { mode: 'pvp', side: 'w', level: 'medium', style: 'staunton', palette: 'classic' };
 
 /** Placeholder game used as the backdrop behind the menu. */
 let attractGame = new Game(ctx, templateCache[choice.style], document.getElementById('hud'), {
@@ -29,6 +29,7 @@ function restartAttract() {
     mode: 'pvp',
     humanColor: 'w',
     style: choice.style,
+    palette: choice.palette,
     entrance: false,
   });
 }
@@ -72,6 +73,7 @@ function pick(rowId, attr, key, onChange) {
 }
 pick('mode-row', 'mode', 'mode');
 pick('style-row', 'style', 'style', restartAttract);
+pick('palette-row', 'palette', 'palette', restartAttract);
 pick('side-row', 'side', 'side');
 pick('level-row', 'level', 'level');
 
@@ -102,6 +104,7 @@ document.getElementById('start').addEventListener('click', () => {
     humanColor: human,
     level: choice.level,
     style: choice.style,
+    palette: choice.palette,
   });
   ctx.flyTo(human, 1100);
   // Debug/test hook for smoke tests.
