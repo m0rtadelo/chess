@@ -1,7 +1,10 @@
 # Chess 3D
 
-A classic Staunton chess game in three.js. Pieces are watertight solids modeled
-with [Sculta](https://github.com/wrong-nebula/sculta) and exported as `.glb`;
+A classic Staunton chess game in three.js with a luxurious "grand salon" look:
+warm chandelier lighting, marble pieces, a gold-inlaid polished board, floating
+dust motes, film grain and a cinematic vignette. All audio is synthesized live
+with WebAudio — no assets. Pieces are watertight solids modeled with
+[Sculta](https://github.com/wrong-nebula/sculta) and exported as `.glb`;
 rules are handled by [chess.js](https://github.com/jhlywa/chess.js).
 
 ## Run
@@ -16,6 +19,22 @@ Controls: drag to orbit, scroll to zoom, click a piece to see legal moves
 opponent; pawn promotion opens a piece selector (Esc or clicking outside
 cancels). In 2-player mode the camera glides to the side to move after each
 move (a drag cancels the glide); in vs-CPU mode it stays on your side.
+
+## Details
+
+- **Menu** — an animated start panel (mode, side, difficulty) with soft
+  hover sounds; the scene drifts slowly behind it until you play.
+- **Entrance** — pieces drop in with a staggered cascade, landing with a wooden clack.
+- **Moves** — pieces slide with a small hop; castling slides both pieces.
+- **Captures** — the captured piece sinks and shrinks away with an expanding
+  gold shockwave ring and a heavier sound.
+- **Check** — the checked king gets a pulsing red ring plus a warm red flood-light.
+- **Game over** — a gold banner (Checkmate / Stalemate / Draw) with a New game button.
+- **Sounds** — all synthesized: move clack, capture thud, castling double-clack,
+  check chime, promotion arpeggio, game-over swell, menu blips, plus a low
+  ambient drone. The Sound button (top right) mutes everything and persists.
+- **Atmosphere** — radial warm backdrop, fog, dust motes that drift through
+  the air, vignette + animated film grain overlays.
 
 ## Modes
 

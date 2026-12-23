@@ -29,8 +29,26 @@ marbleW.repeat.set(2, 1);
 marbleB.repeat.set(2, 1);
 
 const MATS = {
-  w: new THREE.MeshStandardMaterial({ map: marbleW, roughness: 0.3 }),
-  b: new THREE.MeshStandardMaterial({ map: marbleB, roughness: 0.3 }),
+  w: new THREE.MeshPhysicalMaterial({
+    map: marbleW,
+    roughness: 0.24,
+    metalness: 0.02,
+    clearcoat: 0.85,
+    clearcoatRoughness: 0.28,
+    sheen: 0.25,
+    sheenColor: 0xfff3dd,
+    envMapIntensity: 0.75,
+  }),
+  b: new THREE.MeshPhysicalMaterial({
+    map: marbleB,
+    roughness: 0.42,
+    metalness: 0.05,
+    clearcoat: 0.4,
+    clearcoatRoughness: 0.4,
+    sheen: 0.2,
+    sheenColor: 0xbca172,
+    envMapIntensity: 0.5,
+  }),
 };
 
 /** Sculta glbs ship without UVs: build cylindrical UVs (u around Y, v up Y). */
