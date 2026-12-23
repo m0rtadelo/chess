@@ -3,12 +3,12 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { makeMarbleTexture } from './textures.js';
 
 // Staunton marble set (classic).
-import stauntonPawnUrl from '../pieces/pawn.glb?url';
-import stauntonKnightUrl from '../pieces/knight.glb?url';
-import stauntonBishopUrl from '../pieces/bishop.glb?url';
-import stauntonRookUrl from '../pieces/rook.glb?url';
-import stauntonQueenUrl from '../pieces/queen.glb?url';
-import stauntonKingUrl from '../pieces/king.glb?url';
+import stauntonPawnUrl from '../pieces/staunton/pawn.glb?url';
+import stauntonKnightUrl from '../pieces/staunton/knight.glb?url';
+import stauntonBishopUrl from '../pieces/staunton/bishop.glb?url';
+import stauntonRookUrl from '../pieces/staunton/rook.glb?url';
+import stauntonQueenUrl from '../pieces/staunton/queen.glb?url';
+import stauntonKingUrl from '../pieces/staunton/king.glb?url';
 // Modern geometric set (faceted lacquer).
 import modernPawnUrl from '../pieces/modern/pawn.glb?url';
 import modernKnightUrl from '../pieces/modern/knight.glb?url';

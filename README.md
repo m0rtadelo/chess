@@ -81,8 +81,8 @@ engine ever fail to start, the CPU falls back to random legal moves.
 
 ## Layout
 
-- `pieces/*.sculta` — Staunton Sculta sources (one per piece type)
-- `pieces/*.glb` — Staunton exported meshes, loaded by Vite as `?url` assets (no copy step)
+- `pieces/staunton/*.sculta` — Staunton Sculta sources (one per piece type)
+- `pieces/staunton/*.glb` — Staunton exported meshes, loaded by Vite as `?url` assets (no copy step)
 - `pieces/modern/*.sculta` — Modern Sculta sources (one per piece type)
 - `pieces/modern/*.glb` — Modern exported meshes, loaded the same way
 - `src/scene.js` — renderer, camera, lights, checkerboard
@@ -105,7 +105,7 @@ king 91.0 mm.
 ## Regenerating pieces
 
 ```sh
-sculta eval --strict --out pieces/pawn.glb --render pieces/pawn-preview.png pieces/pawn.sculta
+sculta eval --strict --out pieces/staunton/pawn.glb --render pieces/staunton/pawn-preview.png pieces/staunton/pawn.sculta
 sculta eval --strict --out pieces/modern/pawn.glb --render pieces/modern/pawn-preview.png pieces/modern/pawn.sculta
 ```
 
