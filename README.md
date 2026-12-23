@@ -48,8 +48,11 @@ Piece heights: pawn ~48, rook ~47, knight ~53, bishop ~66, queen ~71, king ~84 m
 
 ## Details
 
-- **Menu** — an animated start panel (mode, side, difficulty) with soft
-  hover sounds; the scene drifts slowly behind it until you play.
+- **Menu** — an animated start panel (mode, side, difficulty, piece
+  appearance) with soft hover sounds; the scene drifts slowly behind it
+  until you play. The appearance picker is compact: small style pills plus
+  two-tone swatch dots for the palette, with a caption naming the current
+  pick.
 - **Entrance** — pieces drop in with a staggered cascade, landing with a wooden clack.
 - **Moves** — pieces slide with a small hop; castling slides both pieces.
 - **Captures** — the captured piece sinks and shrinks away with an expanding

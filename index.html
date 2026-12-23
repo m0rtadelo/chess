@@ -147,8 +147,19 @@
       }
       .btn .sub { display: block; font-size: 10px; font-weight: 500; letter-spacing: 0.14em; color: var(--dim); margin-top: 5px; text-transform: uppercase; }
       .btn.sel .sub { color: #d8c49a; }
-      .sw { display: inline-flex; gap: 4px; margin-left: 8px; vertical-align: -1px; }
-      .sw i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(240, 230, 210, 0.4); }
+      /* Compact appearance picker: small style pills + two-tone swatch dots. */
+      .appearance-row { align-items: center; }
+      #style-row .btn { padding: 7px 14px; font-size: 12.5px; }
+      #palette-row { gap: 7px; }
+      .swatch {
+        width: 30px; height: 30px; border-radius: 50%; padding: 0; cursor: pointer;
+        border: 1px solid rgba(240, 230, 210, 0.35);
+        transition: transform 0.15s, box-shadow 0.15s;
+      }
+      .swatch:hover { transform: translateY(-2px) scale(1.1); border-color: var(--gold); }
+      .swatch:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+      .swatch.sel { box-shadow: 0 0 0 2px var(--gold-bright), 0 0 14px rgba(240, 209, 147, 0.45); }
+      .pick-caption { margin: 9px 0 0; font-size: 11px; color: var(--dim); letter-spacing: 0.1em; }
       .pips { display: inline-flex; gap: 4px; margin-left: 8px; vertical-align: 1px; }
       .pips i { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); transition: opacity 0.2s; }
       .btn[data-level="easy"] .pips i:nth-child(2),
@@ -300,20 +311,21 @@
           <button class="btn" data-mode="cpu">vs CPU<span class="sub">Face the machine</span></button>
         </div>
 
-        <div class="row-label">Piece style</div>
-        <div class="row" id="style-row">
-          <button class="btn sel" data-style="staunton">Staunton<span class="sub">Marble classic</span></button>
-          <button class="btn" data-style="modern">Modern<span class="sub">Geometric lacquer</span></button>
+        <div class="row-label">Piece appearance</div>
+        <div class="row appearance-row">
+          <div class="row" id="style-row">
+            <button class="btn sel" data-style="staunton" title="Staunton — marble classic">Staunton</button>
+            <button class="btn" data-style="modern" title="Modern — geometric lacquer">Modern</button>
+          </div>
+          <div class="row" id="palette-row">
+            <button class="swatch sel" data-palette="classic" style="background:linear-gradient(135deg,#e9dfcb 50%,#26201a 50%)" title="Classic — ivory & onyx" aria-label="Classic palette"></button>
+            <button class="swatch" data-palette="gold" style="background:linear-gradient(135deg,#d9a94f 50%,#151009 50%)" title="Gold & obsidian" aria-label="Gold and obsidian palette"></button>
+            <button class="swatch" data-palette="emerald" style="background:linear-gradient(135deg,#f3eee1 50%,#0e5c3e 50%)" title="Emerald & pearl" aria-label="Emerald and pearl palette"></button>
+            <button class="swatch" data-palette="sapphire" style="background:linear-gradient(135deg,#e0a444 50%,#24418c 50%)" title="Sapphire & amber" aria-label="Sapphire and amber palette"></button>
+            <button class="swatch" data-palette="crimson" style="background:linear-gradient(135deg,#efe6d0 50%,#8e1f2f 50%)" title="Crimson & ivory" aria-label="Crimson and ivory palette"></button>
+          </div>
         </div>
-
-        <div class="row-label">Piece colors</div>
-        <div class="row" id="palette-row">
-          <button class="btn sel" data-palette="classic">Classic<span class="sw"><i style="background:#e9dfcb"></i><i style="background:#26201a"></i></span><span class="sub">Ivory &amp; onyx</span></button>
-          <button class="btn" data-palette="gold">Gold<span class="sw"><i style="background:#d9a94f"></i><i style="background:#151009"></i></span><span class="sub">&amp; obsidian</span></button>
-          <button class="btn" data-palette="emerald">Emerald<span class="sw"><i style="background:#f3eee1"></i><i style="background:#0e5c3e"></i></span><span class="sub">&amp; pearl</span></button>
-          <button class="btn" data-palette="sapphire">Sapphire<span class="sw"><i style="background:#e0a444"></i><i style="background:#24418c"></i></span><span class="sub">&amp; amber</span></button>
-          <button class="btn" data-palette="crimson">Crimson<span class="sw"><i style="background:#efe6d0"></i><i style="background:#8e1f2f"></i></span><span class="sub">&amp; ivory</span></button>
-        </div>
+        <p class="pick-caption" id="pick-caption"></p>
 
         <div class="row-label" id="side-label">Your side</div>
         <div class="row" id="side-row">

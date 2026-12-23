@@ -14,6 +14,22 @@ await Promise.all(
 let game = null;
 const choice = { mode: 'pvp', side: 'w', level: 'medium', style: 'staunton', palette: 'classic' };
 
+/** Human-readable names for the appearance caption. */
+const STYLE_NAMES = { staunton: 'Staunton', modern: 'Modern' };
+const PALETTE_NAMES = {
+  classic: 'Classic — ivory & onyx',
+  gold: 'Gold & obsidian',
+  emerald: 'Emerald & pearl',
+  sapphire: 'Sapphire & amber',
+  crimson: 'Crimson & ivory',
+};
+
+/** Show the current style + palette pick under the appearance row. */
+function syncCaption() {
+  document.getElementById('pick-caption').textContent =
+    `${STYLE_NAMES[choice.style]} · ${PALETTE_NAMES[choice.palette]}`;
+}
+
 /** Placeholder game used as the backdrop behind the menu. */
 let attractGame = new Game(ctx, templateCache[choice.style], document.getElementById('hud'), {
   mode: 'pvp',
@@ -58,7 +74,7 @@ document.addEventListener('fullscreenchange', () => {
 });
 
 // Soft sounds on every menu button interaction.
-document.querySelectorAll('#menu .btn, #menu #start, .pill-btn, #promo-buttons button').forEach((b) => {
+document.querySelectorAll('#menu .btn, #menu #start, #menu .swatch, .pill-btn, #promo-buttons button').forEach((b) => {
   b.addEventListener('mouseenter', () => sfx.hover());
 });
 
@@ -78,6 +94,7 @@ function pick(rowId, attr, key, onChange) {
         .forEach((o) => o.classList.toggle('sel', o === b));
       sfx.click();
       syncMenu();
+      syncCaption();
       if (onChange) onChange();
     });
   });
@@ -97,6 +114,7 @@ function syncMenu() {
   document.getElementById('level-label').classList.toggle('hidden', !cpu);
 }
 syncMenu();
+syncCaption();
 
 document.getElementById('start').addEventListener('click', () => {
   sfx.start();
