@@ -17,6 +17,9 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
+A prebuilt copy of `main` is published on GitHub Pages:
+<https://m0rtadelo.github.io/chess/> (deployed by `.github/workflows/deploy.yml`).
+
 Controls: drag to orbit, scroll to zoom, click a piece to see legal moves
 (green dots; red rings = captures), click a dot to move. Knights face the
 opponent; pawn promotion opens a piece selector (Esc or clicking outside

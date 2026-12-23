@@ -11,6 +11,12 @@ function ensureWorker() {
   worker = new Worker(new URL('./ai/worker.js', import.meta.url), {
     type: 'module',
   });
+  // The vendored Stockfish build ships next to index.html; resolve it against
+  // the page URL so the app also works from a static subpath (GitHub Pages).
+  worker.postMessage({
+    type: 'init',
+    engineUrl: new URL('stockfish-19-lite-single.js', document.baseURI).href,
+  });
   worker.onmessage = (e) => {
     const { id, move } = e.data;
     const resolve = pending.get(id);

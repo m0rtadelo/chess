@@ -9,8 +9,10 @@ import { Chess } from 'chess.js';
  * for while the engine is busy waits in a small queue.
  */
 
-/** Engine script; its .wasm (same base name) is fetched from the same folder. */
-const ENGINE_URL = '/stockfish-19-lite-single.js';
+/** Engine script; its .wasm (same base name) is fetched from the same folder.
+ * Overridden by the main thread with a page-relative URL when the app is
+ * served from a static subpath (GitHub Pages). */
+let ENGINE_URL = '/stockfish-19-lite-single.js';
 
 /** Per-level tuning: UCI Skill Level (0-20) plus a wall-clock think budget. */
 const LEVELS = {
@@ -134,7 +136,11 @@ function drain() {
 }
 
 self.onmessage = (e) => {
-  const { id, fen, level } = e.data;
+  const { id, fen, level, type, engineUrl } = e.data;
+  if (type === 'init') {
+    if (engineUrl) ENGINE_URL = engineUrl;
+    return;
+  }
   if (phase === 'dead') {
     self.postMessage({ id, move: fallbackMove(fen) });
     return;
