@@ -1,0 +1,24 @@
+units("mm")
+
+# Classic Staunton knight: ~53 mm tall, 28 mm base.
+# Horse-head silhouette in XY (x = facing direction, y = up), extruded in Z.
+silhouette = [
+  (7, 4), (9, 14), (10, 24), (9, 29),                # chest / throat
+  (11, 32), (15, 36), (16.5, 39.5), (15, 43),        # jaw, longer muzzle
+  (10, 47), (5, 50), (2, 53.5), (-1.5, 51.5),        # forehead, ear, nape
+  (-5.5, 46), (-8.5, 38), (-9.5, 28), (-9.5, 16), (-8.5, 4)  # mane / back
+]
+
+# Base disc + short stem, same family as the other pieces.
+_base = revolve([(0, 0), (12.5, 0), (14, 1.6), (14, 3.6), (13.2, 5.5),
+                 (11, 9), (9, 12)], segs=48)
+
+# Extruded head, edges beveled for a rounded look.
+# rot(90,0,0) maps silhouette-y to Sculta-Z (up); the glb export
+# converts Z-up to glTF Y-up, so the head stands upright in three.js.
+_head = extrude2d(silhouette, z0=-6, z1=6)
+  | bevel(sharp, 1.0, segs=2)
+  | rot(90, 0, 0)
+
+knight = _base | add(_head)
+  | mat("clay", color=(0.80, 0.76, 0.70), roughness=0.55)

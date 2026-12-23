@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chess 3D</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1614; }
+      #scene { display: block; width: 100%; height: 100%; }
+      #hud {
+        position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+        color: #e9d7b3; font: 600 16px/1.4 system-ui, sans-serif;
+        background: rgba(0, 0, 0, 0.55); padding: 6px 16px; border-radius: 8px;
+      }
+      #reset {
+        position: fixed; top: 12px; right: 12px;
+        color: #e9d7b3; font: 600 14px system-ui, sans-serif;
+        background: rgba(0, 0, 0, 0.55); border: 1px solid #e9d7b344;
+        padding: 6px 14px; border-radius: 8px; cursor: pointer;
+      }
+      #promo {
+        position: fixed; inset: 0; z-index: 10;
+        display: flex; align-items: center; justify-content: center;
+        background: rgba(0, 0, 0, 0.55);
+      }
+      #promo.hidden { display: none; }
+      #promo-panel {
+        background: #241d15; border: 1px solid #e9d7b344; border-radius: 12px;
+        padding: 14px 18px; text-align: center; color: #e9d7b3;
+        font: 600 15px system-ui, sans-serif;
+      }
+      #promo-title { margin-bottom: 10px; }
+      #promo-buttons button {
+        font-size: 46px; line-height: 1; color: #e9d7b3;
+        background: none; border: 1px solid #e9d7b333; border-radius: 10px;
+        padding: 6px 12px; margin: 0 4px; cursor: pointer;
+      }
+      #promo-buttons button:hover { background: #e9d7b322; }
+      #menu {
+        position: fixed; inset: 0; z-index: 20;
+        display: flex; align-items: center; justify-content: center;
+        background: rgba(10, 8, 6, 0.72);
+      }
+      #menu.hidden { display: none; }
+      #menu-panel {
+        background: #241d15; border: 1px solid #e9d7b344; border-radius: 14px;
+        padding: 22px 28px; text-align: center; color: #e9d7b3;
+        font: 600 14px system-ui, sans-serif; min-width: 300px;
+      }
+      #menu-panel h1 { margin: 0 0 16px; font-size: 22px; letter-spacing: 2px; }
+      #menu-panel .row { margin: 10px 0; display: flex; gap: 8px; justify-content: center; }
+      #menu-panel .row.hidden, #menu-panel .label.hidden { display: none; }
+      #menu-panel .label { margin: 12px 0 4px; font-size: 12px; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px; }
+      #menu-panel button {
+        color: #e9d7b3; background: none; border: 1px solid #e9d7b333;
+        border-radius: 8px; padding: 8px 14px; cursor: pointer; font: 600 14px system-ui, sans-serif;
+      }
+      #menu-panel button.sel { background: #e9d7b322; border-color: #e9d7b3; }
+      #menu-panel #start {
+        margin-top: 16px; padding: 10px 34px; font-size: 16px;
+        background: #e9d7b3; color: #241d15; border: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="hud"></div>
+    <button id="reset">Reset</button>
+    <div id="menu">
+      <div id="menu-panel">
+        <h1>CHESS 3D</h1>
+        <div class="label">Game mode</div>
+        <div class="row" id="mode-row">
+          <button data-mode="pvp" class="sel">2 Players</button>
+          <button data-mode="cpu">vs CPU</button>
+        </div>
+        <div class="label" id="side-label">Your side</div>
+        <div class="row" id="side-row">
+          <button data-side="w" class="sel">White</button>
+          <button data-side="b">Black</button>
+          <button data-side="random">Random</button>
+        </div>
+        <div class="label" id="level-label">CPU difficulty</div>
+        <div class="row" id="level-row">
+          <button data-level="easy">Easy</button>
+          <button data-level="medium" class="sel">Medium</button>
+          <button data-level="hard">Hard</button>
+        </div>
+        <button id="start">Start</button>
+      </div>
+    </div>
+    <div id="promo" class="hidden">
+      <div id="promo-panel">
+        <div id="promo-title">Promotion</div>
+        <div id="promo-buttons">
+          <button data-piece="q" title="Queen">♛</button>
+          <button data-piece="r" title="Rook">♜</button>
+          <button data-piece="b" title="Bishop">♝</button>
+          <button data-piece="n" title="Knight">♞</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

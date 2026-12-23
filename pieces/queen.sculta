@@ -1,0 +1,22 @@
+units("mm")
+
+# Classic Staunton queen: ~80 mm tall, 28 mm base, flared crown + ball finial.
+profile = [
+  # flat bottom, base disc with chamfered rim
+  (0, 0), (12.5, 0), (14, 1.6), (14, 3.6), (13.2, 5.5),
+  # concave stem sweep
+  (10.5, 11), (8.6, 18), (7.2, 26), (6.3, 35), (5.8, 44), (5.5, 51),
+  # collar ring
+  (6.9, 52), (7.3, 53), (6.7, 54), (5.6, 55),
+  # flared coronet rim, shallow dome to close the crown
+  (7.5, 59), (9.5, 62), (10.2, 65), (10.2, 66.5),
+  (9.0, 68), (7.0, 69.5), (4.5, 70.5), (0, 71)
+]
+
+# Crown: 8 spikes around the rim + small ball finial on the dome.
+_spikes = cone(1.8, 0, 6) | move(9.3, 0, 66.5) | pattern_radial(8, axis=z)
+_ball = sphere(1.8) | move(0, 0, 72)
+
+queen = revolve(profile, segs=48)
+  | add(_spikes) | add(_ball)
+  | mat("clay", color=(0.80, 0.76, 0.70), roughness=0.55)

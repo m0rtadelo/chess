@@ -1,0 +1,24 @@
+units("mm")
+
+# Classic Staunton rook: ~47 mm tall, 28 mm base, crenellated turret.
+profile = [
+  # flat bottom, base disc with chamfered rim
+  (0, 0), (12.5, 0), (14, 1.6), (14, 3.6), (13.2, 5.5),
+  # gently concave stem
+  (11.5, 10), (10.2, 15), (9.2, 20), (8.5, 25), (8.1, 30), (8.0, 34),
+  # collar ring
+  (9.0, 35), (9.4, 36), (8.9, 37), (8.6, 38),
+  # flaring turret wall, flat capped top
+  (8.9, 40), (9.3, 43), (9.7, 45.5), (9.8, 46.5),
+  (8.8, 47.2), (0, 47.2)
+]
+
+_tower = revolve(profile, segs=48)
+
+# One crenellation notch cutter, placed at radius and rotated around Z.
+def notch(a) = box(6, 3.6, 8) | move(9.5, 0, 47.5) | rot(0, 0, a)
+
+rook = _tower
+  | cut(notch(0)) | cut(notch(45)) | cut(notch(90)) | cut(notch(135))
+  | cut(notch(180)) | cut(notch(225)) | cut(notch(270)) | cut(notch(315))
+  | mat("clay", color=(0.80, 0.76, 0.70), roughness=0.55)
