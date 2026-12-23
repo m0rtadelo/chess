@@ -8,6 +8,8 @@ with WebAudio — no assets. Pieces are watertight solids modeled with
 rules are handled by [chess.js](https://github.com/jhlywa/chess.js); the CPU
 opponent is [Stockfish](https://github.com/official-stockfish/Stockfish).
 
+[![Buy Me A Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://www.buymeacoffee.com/m0rtadelo)
+
 ## Run
 
 ```sh
