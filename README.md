@@ -58,7 +58,9 @@ Piece heights: pawn ~48, rook ~47, knight ~53, bishop ~66, queen ~71, king ~84 m
 - **Game over** — a gold banner (Checkmate / Stalemate / Draw) with a New game button.
 - **Sounds** — all synthesized: move clack, capture thud, castling double-clack,
   check chime, promotion arpeggio, game-over swell, menu blips, plus a low
-  ambient drone. The Sound button (top right) mutes everything and persists.
+  ambient drone. The Sound button (top left) mutes everything and persists;
+  the Fullscreen button next to it toggles fullscreen, and Reset (top right)
+  returns to the menu.
 - **Atmosphere** — radial warm backdrop, fog, dust motes that drift through
   the air, vignette + animated film grain overlays.
 

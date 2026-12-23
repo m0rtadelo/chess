@@ -46,6 +46,17 @@ muteBtn.addEventListener('click', () => {
 });
 syncMuteBtn();
 
+// --- Fullscreen toggle ---
+const fsBtn = document.getElementById('fullscreen');
+fsBtn.addEventListener('click', () => {
+  sfx.click();
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+});
+document.addEventListener('fullscreenchange', () => {
+  fsBtn.classList.toggle('on', !!document.fullscreenElement);
+});
+
 // Soft sounds on every menu button interaction.
 document.querySelectorAll('#menu .btn, #menu #start, .pill-btn, #promo-buttons button').forEach((b) => {
   b.addEventListener('mouseenter', () => sfx.hover());
