@@ -5,7 +5,8 @@ warm chandelier lighting, marble pieces, a gold-inlaid polished board, floating
 dust motes, film grain and a cinematic vignette. All audio is synthesized live
 with WebAudio — no assets. Pieces are watertight solids modeled with
 [Sculta](https://github.com/wrong-nebula/sculta) and exported as `.glb`;
-rules are handled by [chess.js](https://github.com/jhlywa/chess.js).
+rules are handled by [chess.js](https://github.com/jhlywa/chess.js); the CPU
+opponent is [Stockfish](https://github.com/official-stockfish/Stockfish).
 
 ## Run
 
@@ -42,13 +43,16 @@ The start menu offers **2 Players** or **vs CPU**. Against the CPU you pick
 your side (White / Black / Random — the camera flips for black) and the
 difficulty:
 
-- **Easy** — random legal move
-- **Medium** — negamax depth 2 + capture quiescence
-- **Hard** — iterative deepening 2→3 with a 2.5 s time budget
+- **Easy** — Stockfish at UCI Skill Level 2, 250 ms per move
+- **Medium** — Skill Level 9, 600 ms per move
+- **Hard** — Skill Level 18, 1.2 s per move
 
-The search runs in a Web Worker (`src/ai/`) so the UI never freezes; the HUD
-shows "CPU thinking…" while it searches. Material + piece-square tables with
-MVV-LVA move ordering and alpha-beta pruning (`src/ai/search.js`).
+The engine is Stockfish 19 (lite single-thread WASM build from the
+[stockfish.js](https://github.com/nmrugg/stockfish.js) package, vendored in
+`public/`; GPL-3.0 — license text in `public/stockfish-LICENSE.txt`). A bridge
+worker (`src/ai/worker.js`) drives it over UCI in its own thread so the UI
+never freezes; the HUD shows "CPU thinking…" while it searches. Should the
+engine ever fail to start, the CPU falls back to random legal moves.
 
 ## Layout
 
@@ -57,6 +61,8 @@ MVV-LVA move ordering and alpha-beta pruning (`src/ai/search.js`).
 - `src/scene.js` — renderer, camera, lights, checkerboard
 - `src/pieces.js` — glb template loading, per-side material override, scaling
 - `src/game.js` — chess.js state, raycast picking, move hints, animation
+- `src/ai/` — CPU opponent: request client + Stockfish UCI bridge worker
+- `public/stockfish-19-lite-single.*` — vendored Stockfish engine (GPL-3.0)
 - `src/main.js` — bootstrap + render loop
 
 ## Scale convention
