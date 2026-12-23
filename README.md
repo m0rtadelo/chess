@@ -113,3 +113,9 @@ Vite picks the new glb up on reload (dev server), no copy needed.
 
 Note: Sculta is Z-up; its glb export converts to glTF Y-up, which is why the
 knight silhouette is rotated `rot(90,0,0)` inside the Sculta script.
+## License
+
+GPL-3.0-only. The game bundles the Stockfish engine (GPL-3.0) as part of a
+combined work, so the whole project is distributed under the same license —
+see `LICENSE` (full text) and `NOTICE.md` (third-party components: three.js
+MIT, chess.js BSD-2-Clause, Stockfish/Stockfish.js GPL-3.0, fonts OFL-1.1).
