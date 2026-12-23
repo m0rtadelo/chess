@@ -426,9 +426,11 @@ export class Game {
         if (this.chess.inCheck()) sfx.check();
         if (seq === this.moveSeq && this.mode === 'pvp') this.ctx.flyTo(turn);
         this.maybeShowOver();
+        // Let the CPU reply only once the moved piece has landed, so the two
+        // slides never overlap mid-air.
+        this.maybeCpuMove();
       },
     });
-    this.maybeCpuMove();
   }
 
   /** Expanding gold ring at a square — the capture "shockwave". */
