@@ -1,0 +1,22 @@
+units("mm")
+
+# Modern geometric knight: faceted angular head, 10-sided base.
+silhouette = [
+  (6.8, 4), (9.4, 15), (10.2, 24), (9.2, 29),
+  (11.8, 32), (15.8, 36), (17.2, 39.5), (15.4, 42.8),
+  (10.4, 46.3), (5.4, 49.2), (1.6, 52.8), (-2.0, 51.2),
+  (-5.4, 47.6), (-8.4, 40.4), (-9.4, 30), (-9.0, 18), (-7.8, 4)
+]
+
+_base = revolve([
+  (0, 0), (12.2, 0), (13.4, 1.7), (13.4, 3.8), (11.6, 5.6),
+  (8.6, 9), (7.0, 12.4)
+], segs=10)
+
+# Extruded head, thin and sharp-edged; rot(90,0,0) stands the silhouette up.
+_head = extrude2d(silhouette, z0=-4.6, z1=4.6)
+  | bevel(sharp, 0.9, segs=2)
+  | rot(90, 0, 0)
+
+knight = _base | add(_head)
+  | mat("clay", color=(0.80, 0.76, 0.70), roughness=0.55)

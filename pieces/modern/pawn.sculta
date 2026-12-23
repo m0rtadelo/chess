@@ -1,0 +1,16 @@
+units("mm")
+
+# Modern geometric pawn: ~48 mm tall, faceted 10-sided shaft + faceted head.
+_shaft = revolve([
+  (0, 0), (12.4, 0), (13.6, 1.7), (13.6, 3.7), (12.4, 5.6),
+  (9.4, 9.5), (7.6, 16), (6.6, 24), (6.0, 32)
+], segs=10)
+
+# Collar ring under the head.
+_collar = torus(6.1, 1.5) | move(0, 0, 33.2)
+
+# Faceted sphere head.
+_head = sphere(7.0) | move(0, 0, 40.6)
+
+pawn = _shaft | add(_collar) | add(_head)
+  | flat() | mat("clay", color=(0.80, 0.76, 0.70), roughness=0.55)

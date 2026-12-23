@@ -1,6 +1,6 @@
 # Chess 3D
 
-A classic Staunton chess game in three.js with a luxurious "grand salon" look:
+A classic Staunton/Modern chess game in three.js with a luxurious "grand salon" look:
 warm chandelier lighting, marble pieces, a gold-inlaid polished board, floating
 dust motes, film grain and a cinematic vignette. All audio is synthesized live
 with WebAudio — no assets. Pieces are watertight solids modeled with
@@ -20,6 +20,22 @@ Controls: drag to orbit, scroll to zoom, click a piece to see legal moves
 opponent; pawn promotion opens a piece selector (Esc or clicking outside
 cancels). In 2-player mode the camera glides to the side to move after each
 move (a drag cancels the glide); in vs-CPU mode it stays on your side.
+
+## Piece styles
+
+The menu offers a **Piece style** picker (Staunton / Modern). Both sets are
+preloaded at boot, so the backdrop behind the menu swaps live as you pick.
+The chosen set is used for the whole game, including promotion pieces.
+
+- **Staunton** — classic marble pieces (rounded, lathe-turned profiles).
+- **Modern** — faceted geometric pieces with glossy lacquer (ivory white vs
+  near-black walnut). Flat-shaded 10-sided lathe profiles, angular knight
+  silhouette, pyramidal bishop mitre with a rectangular slit, crenellated
+  rook with straight-edged notches, octagonal queen crown, stepped king
+  crown.
+
+Piece heights: pawn ~48, rook ~47, knight ~53, bishop ~66, queen ~71, king ~84 mm
+(Staunton: 49.5, 47.2, 53.2, 68.7, 77.5, 91.0 mm).
 
 ## Details
 
@@ -56,10 +72,12 @@ engine ever fail to start, the CPU falls back to random legal moves.
 
 ## Layout
 
-- `pieces/*.sculta` — parametric Sculta sources (one per piece type)
-- `pieces/*.glb` — exported meshes, loaded by Vite as `?url` assets (no copy step)
+- `pieces/*.sculta` — Staunton Sculta sources (one per piece type)
+- `pieces/*.glb` — Staunton exported meshes, loaded by Vite as `?url` assets (no copy step)
+- `pieces/modern/*.sculta` — Modern Sculta sources (one per piece type)
+- `pieces/modern/*.glb` — Modern exported meshes, loaded the same way
 - `src/scene.js` — renderer, camera, lights, checkerboard
-- `src/pieces.js` — glb template loading, per-side material override, scaling
+- `src/pieces.js` — style-aware glb template loading (`loadTemplates(style)`), per-side material override, scaling
 - `src/game.js` — chess.js state, raycast picking, move hints, animation
 - `src/ai/` — CPU opponent: request client + Stockfish UCI bridge worker
 - `public/stockfish-19-lite-single.*` — vendored Stockfish engine (GPL-3.0)
@@ -78,6 +96,7 @@ king 91.0 mm.
 
 ```sh
 sculta eval --strict --out pieces/pawn.glb --render pieces/pawn-preview.png pieces/pawn.sculta
+sculta eval --strict --out pieces/modern/pawn.glb --render pieces/modern/pawn-preview.png pieces/modern/pawn.sculta
 ```
 
 Vite picks the new glb up on reload (dev server), no copy needed.

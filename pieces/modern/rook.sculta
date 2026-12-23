@@ -1,0 +1,23 @@
+units("mm")
+
+# Modern geometric rook: ~47 mm tall, faceted 10-sided tower with a crenellated rim.
+_tower = revolve([
+  (0, 0), (12.4, 0), (13.6, 1.7), (13.6, 3.7), (12.4, 5.6),
+  (10.9, 10), (9.9, 18), (9.2, 26), (8.9, 33)
+], segs=10)
+
+_collar = cyl(10.0, 2.6, segs=10) | move(0, 0, 34.4)
+
+_turret = revolve([
+  (0, 35.2), (9.6, 35.2), (10.6, 37.2), (10.6, 45.6), (9.9, 46.5), (0, 46.7)
+], segs=10)
+
+# One notch cutter, rotated around Z; 10 of them at 36-degree intervals.
+def notch(a) = box(5.6, 3.0, 8) | move(10.2, 0, 45.9) | rot(0, 0, a)
+
+_turret = _turret
+  | cut(notch(0)) | cut(notch(36)) | cut(notch(72)) | cut(notch(108)) | cut(notch(144))
+  | cut(notch(180)) | cut(notch(216)) | cut(notch(252)) | cut(notch(288)) | cut(notch(324))
+
+rook = _tower | add(_collar) | add(_turret)
+  | flat() | mat("clay", color=(0.80, 0.76, 0.70), roughness=0.55)

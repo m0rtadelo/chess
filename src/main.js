@@ -1,17 +1,37 @@
 import { createScene } from './scene.js';
-import { loadTemplates } from './pieces.js';
+import { loadTemplates, STYLE_IDS } from './pieces.js';
 import { Game } from './game.js';
 import * as sfx from './sound.js';
 
 const ctx = createScene(document.getElementById('scene'));
-const templates = await loadTemplates();
+
+// Preload both piece sets so the style picker updates the backdrop instantly.
+const templateCache = {};
+await Promise.all(
+  STYLE_IDS.map((style) => loadTemplates(style).then((t) => (templateCache[style] = t)))
+);
 
 let game = null;
-let attractGame = new Game(ctx, templates, document.getElementById('hud'), {
+const choice = { mode: 'pvp', side: 'w', level: 'medium', style: 'staunton' };
+
+/** Placeholder game used as the backdrop behind the menu. */
+let attractGame = new Game(ctx, templateCache[choice.style], document.getElementById('hud'), {
   mode: 'pvp',
   humanColor: 'w',
+  style: choice.style,
   entrance: false,
 });
+
+/** Swap the backdrop group for the chosen style (menu live preview). */
+function restartAttract() {
+  attractGame.dispose();
+  attractGame = new Game(ctx, templateCache[choice.style], document.getElementById('hud'), {
+    mode: 'pvp',
+    humanColor: 'w',
+    style: choice.style,
+    entrance: false,
+  });
+}
 
 // --- Sound toggle ---
 const muteBtn = document.getElementById('mute');
@@ -32,13 +52,12 @@ document.querySelectorAll('#menu .btn, #menu #start, .pill-btn, #promo-buttons b
 
 // --- Start menu ---
 const menu = document.getElementById('menu');
-const choice = { mode: 'pvp', side: 'w', level: 'medium' };
 
 // Gentle drift behind the menu so the scene feels alive.
 ctx.setAutoRotate(true);
 
 /** Toggle the .sel class on a button row and record the choice. */
-function pick(rowId, attr, key) {
+function pick(rowId, attr, key, onChange) {
   document.querySelectorAll(`#${rowId} button`).forEach((b) => {
     b.addEventListener('click', () => {
       choice[key] = b.dataset[attr];
@@ -47,10 +66,12 @@ function pick(rowId, attr, key) {
         .forEach((o) => o.classList.toggle('sel', o === b));
       sfx.click();
       syncMenu();
+      if (onChange) onChange();
     });
   });
 }
 pick('mode-row', 'mode', 'mode');
+pick('style-row', 'style', 'style', restartAttract);
 pick('side-row', 'side', 'side');
 pick('level-row', 'level', 'level');
 
@@ -76,10 +97,11 @@ document.getElementById('start').addEventListener('click', () => {
     attractGame.dispose();
     attractGame = null;
   }
-  game = new Game(ctx, templates, document.getElementById('hud'), {
+  game = new Game(ctx, templateCache[choice.style], document.getElementById('hud'), {
     mode: choice.mode,
     humanColor: human,
     level: choice.level,
+    style: choice.style,
   });
   ctx.flyTo(human, 1100);
   // Debug/test hook for smoke tests.

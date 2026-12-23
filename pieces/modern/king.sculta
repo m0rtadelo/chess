@@ -1,0 +1,20 @@
+units("mm")
+
+# Modern geometric king: ~84 mm tall, stepped crown + cross finial.
+_shaft = revolve([
+  (0, 0), (12.2, 0), (13.4, 1.7), (13.4, 3.7), (12.2, 5.6),
+  (10.2, 12), (8.2, 23), (7.0, 34), (6.2, 46), (5.6, 57)
+], segs=10)
+
+_collar = cyl(7.5, 3.0, segs=10) | move(0, 0, 58.6)
+
+_crown = revolve([
+  (0, 61.0), (6.8, 61.2), (10.8, 63.8), (10.8, 69.0), (8.4, 70.8), (0, 71.4)
+], segs=10)
+
+# Cross rotated 90 degrees so its face points at the camera.
+_cv = box(2.6, 2.6, 12.5) | move(0, 0, 78.2) | rot(0, 0, 90)
+_ch = box(2.6, 9, 2.6) | move(0, 0, 81.5) | rot(0, 0, 90)
+
+king = _shaft | add(_collar) | add(_crown) | add(_cv) | add(_ch)
+  | flat() | mat("clay", color=(0.80, 0.76, 0.70), roughness=0.55)

@@ -1,0 +1,19 @@
+units("mm")
+
+# Modern geometric queen: ~71 mm tall, faceted crown with 8 spikes + ball finial.
+_shaft = revolve([
+  (0, 0), (12.2, 0), (13.4, 1.7), (13.4, 3.7), (12.2, 5.6),
+  (8.6, 10.5), (7.2, 20), (6.3, 30), (5.9, 42), (5.6, 50)
+], segs=10)
+
+_collar = cyl(7.5, 2.8, segs=10) | move(0, 0, 51.4)
+
+_crown = revolve([
+  (0, 53.4), (6.6, 53.6), (10.0, 56.4), (10.0, 62.5), (8.6, 64.2), (0, 64.6)
+], segs=10)
+
+_spikes = cone(1.6, 0, 4.8) | move(8.7, 0, 65.6) | pattern_radial(8, axis=z)
+_ball = sphere(2.3) | move(0, 0, 68.4)
+
+queen = _shaft | add(_collar) | add(_crown) | add(_spikes) | add(_ball)
+  | flat() | mat("clay", color=(0.80, 0.76, 0.70), roughness=0.55)
